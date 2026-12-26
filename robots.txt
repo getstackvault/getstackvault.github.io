@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /dl/
+Disallow: /thank-you.html
+
+Sitemap: https://getstackvault.github.io/sitemap.xml
