@@ -32,6 +32,20 @@
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     *, *::before, *::after { box-sizing: border-box; }
+    /* Global readable links; component classes retain their own styling. */
+    :where(a[href]) {
+      color: var(--violet-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+    :where(a[href]:visited) { color: var(--violet-bright); }
+    a:focus-visible {
+      outline: 3px solid var(--violet-bright);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 2px var(--bg);
+      border-radius: 6px;
+    }
     body {
       margin: 0;
       min-height: 100vh;
@@ -164,6 +178,13 @@
     @media (prefers-reduced-motion: reduce) {
       .dl-btn { transition: none; }
     }
+    a[href]:hover:not(.dl-btn),
+    a[href]:focus-visible:not(.dl-btn) {
+      color: var(--emerald);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    a.dl-btn { overflow-wrap: normal; }
   </style>
 </head>
 <body>
@@ -176,7 +197,7 @@
       </p>
 
       <div class="notice">
-        <strong>Delivery timing:</strong> Your StackVault ZIP arrives in your inbox within <strong>5–15 minutes</strong>. If you don't see it right away, check your <strong>Spam</strong> or <strong>Promotions</strong> folder for an email from <strong>sorrelmoonbeam15@mail.grokbot.com</strong> with the exact subject line <strong>"Your StackVault download is ready"</strong>.
+        <strong>Delivery timing:</strong> Your StackVault ZIP arrives in your inbox within <strong>5–15 minutes</strong>. If you don't see it right away, check your <strong>Spam</strong> or <strong>Promotions</strong> folder for an email with the exact subject line <strong>"Your StackVault download is ready"</strong>.
       </div>
 
       <div class="dl-box">
@@ -195,7 +216,8 @@
       </ol>
 
       <div class="support">
-        Need help or didn't receive your email after 15 minutes? Email <a href="mailto:sorrelmoonbeam15@mail.grokbot.com">sorrelmoonbeam15@mail.grokbot.com</a> with your Stripe checkout email and we'll send your download link right away.
+        Questions? <a href="mailto:sorrelmoonbeam15@mail.grokbot.com">Email support</a><br>
+        Need help or didn't receive your email after 15 minutes? Include your Stripe checkout email and we'll send your download link right away.
       </div>
     </div>
     <a class="back" href="./index.html">← Back to StackVault</a>
